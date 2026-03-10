@@ -183,8 +183,6 @@ The References & Citations table is a first-class database record and are linked
 
 <img width="944" height="493" alt="image" src="https://github.com/user-attachments/assets/34a125b1-4963-46b3-ae1d-a3b9c072f53f" />
 
->WHY CITATIONS ARE FIRST-CLASS RECORDS
-
 Treating citations as database entries rather than free text has two important consequences. First, it makes the evidence base auditable: any simulation can be traced back through the Knowledge Entries that drove it to the specific publications those entries were built from. Second, it prevents citation drift — the gradual corruption of reference data that happens when the same source is typed differently by different administrators over time. One canonical record, linked by several entries.
 
 The References & Citations table shown in the console displays each citation with its biome tag, full author list, year, and journal. The green circle icon indicates the citation is linked to at least one active Knowledge Entry. The pencil icon opens the citation for editing. Entries without any linked Knowledge Entry appear with a hollow circle, signalling that the reference exists in the library but is not yet contributing to the Simulation layer.
@@ -208,7 +206,6 @@ Knowledge Entries are not limited to predator–prey feeding relationships. The 
 
 This means the Simulation Engine can model the effects of climate variables on species populations with the same rigour it applies to species-to-species interactions. A biome configured with high-confidence Knowledge Entries for both biotic interactions and abiotic pressures produces simulations that reflect the full complexity of how those ecosystems actually work.
 
->WHAT HAPPENS WHEN CONFIDENCE IS LOW ACROSS THE BOARD
-If a biome’s Knowledge Entries are predominantly low-confidence — inferred, speculative, or unverified — the Simulation Engine will produce wider simulation ranges and flag the output as having limited evidential support. This is the correct behaviour. A simulation that honestly reflects the limits of ecological knowledge is more useful for education than a precise-looking projection built on shaky foundations.
+>If a biome’s Knowledge Entries are predominantly low-confidence — inferred, speculative, or unverified — the Simulation Engine will produce wider simulation ranges and flag the output as having limited evidential support. This is the correct behaviour. A simulation that honestly reflects the limits of ecological knowledge is more useful for education than a precise-looking projection built on shaky foundations.
 
 
