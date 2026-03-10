@@ -176,5 +176,39 @@ The confidence field accepts any decimal value between 0 and 1. In practice, ent
 
 <img width="623" height="196" alt="image" src="https://github.com/user-attachments/assets/252ea7ff-cce7-4cad-839a-c72a63b8a40d" />
 
+### The Citation System
+
+
+The References & Citations table is a first-class database record and are linked to entries by ID. This means a single citation can be shared across multiple entries, and removing or updating a citation will update all entries that reference it. Entries are also tagged by biome, so the citation library can be filtered and browsed by ecological region. Each citation in the list can be linked to a Knowledge Entry directly from the References view, or by entering the citation ID in the `citation_ids` field of the entry form.
+
+<img width="944" height="493" alt="image" src="https://github.com/user-attachments/assets/34a125b1-4963-46b3-ae1d-a3b9c072f53f" />
+
+>WHY CITATIONS ARE FIRST-CLASS RECORDS
+
+Treating citations as database entries rather than free text has two important consequences. First, it makes the evidence base auditable: any simulation can be traced back through the Knowledge Entries that drove it to the specific publications those entries were built from. Second, it prevents citation drift — the gradual corruption of reference data that happens when the same source is typed differently by different administrators over time. One canonical record, linked by several entries.
+
+The References & Citations table shown in the console displays each citation with its biome tag, full author list, year, and journal. The green circle icon indicates the citation is linked to at least one active Knowledge Entry. The pencil icon opens the citation for editing. Entries without any linked Knowledge Entry appear with a hollow circle, signalling that the reference exists in the library but is not yet contributing to the Simulation layer.
+
+## How the Knowledge Layer Drives Species Interactions
+
+The Knowledge Entry form, the References & Citations table, and the Species Interactions represent three distinct layers of the same underlying system. They are designed to work together, so that their relationship makes the Simulation Engine scientifically grounded and rule based.
+
+### From observation to interaction
+
+A Knowledge Entry encodes a real-world observation: arctic fox predation on lemmings increases in winters with deep snow cover, at a measured rate of 0.35, with a confidence of 0.8 drawn from peer-reviewed sources. That entry, once active, does not sit inert in the database. The Simulation Engine reads it at each simulation step and applies the consequence described — modifying the lemming population by the encoded rate, weighted by the confidence value.
+
+The Species Interaction record in the console connects this behaviour to the Food Web graph. The interaction defines the structural relationship — Arctic Fox feeds on Lemming — and references the Knowledge Entry that governs the rate at which that relationship operates. The Knowledge Reference field in the interaction form (shown as `k_tun_04_meltfreeze_disruption`) is the direct link between the Food Web topology and the evidence layer beneath it.
+
+The result is a layered architecture in which every visible species interaction on the dashboard can be traced through a chain of explicit, auditable steps: the interaction on the map links to a Species Interaction record, which links to one or more Knowledge Entries, each of which links to one or more peer-reviewed citations. Nothing in the model is unexplained.
+
+
+### Biotic and abiotic factors together
+
+Knowledge Entries are not limited to predator–prey feeding relationships. The same key–value structure and confidence grading applies to any ecological observation, including those involving abiotic factors: temperature, snowpack depth, permafrost stability, soil moisture, and seasonal light availability. An entry describing how permafrost thaw affects Arctic Moss root anchorage carries exactly the same structure as one describing fox predation on lemmings. The only difference is the keys used in the content fields.
+
+This means the Simulation Engine can model the effects of climate variables on species populations with the same rigour it applies to species-to-species interactions. A biome configured with high-confidence Knowledge Entries for both biotic interactions and abiotic pressures produces simulations that reflect the full complexity of how those ecosystems actually work.
+
+>WHAT HAPPENS WHEN CONFIDENCE IS LOW ACROSS THE BOARD
+If a biome’s Knowledge Entries are predominantly low-confidence — inferred, speculative, or unverified — the Simulation Engine will produce wider simulation ranges and flag the output as having limited evidential support. This is the correct behaviour. A simulation that honestly reflects the limits of ecological knowledge is more useful for education than a precise-looking projection built on shaky foundations.
 
 
