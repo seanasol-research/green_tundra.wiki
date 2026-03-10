@@ -120,5 +120,61 @@ Version control is a natural benefit of JSON-based configuration. Because biome 
 
 Finally, the citation system, Knowledge Entries linked to peer-reviewed sources, interactions linked to Knowledge Entries, means the scientific basis of the platform is always traceable. A student using Green Tundra to model an Arctic ecosystem is ultimately working with ecological rules that trace back to published research. The JSON structure makes that chain explicit and inspectable at every level.
 
+# The Knowledge Enrichment Layer
+
+## Key-value entries, confidence intervals, and the citation system
+
+Most ecological platforms treat species interactions as fixed rules: arctic fox eats lemming, lemming eats grass. Green Tundra goes further. The Knowledge Enrichment Layer is a system for encoding real-world ecological observations directly into the Simulation Engine, as weighted, evidence-graded entries that the Simulation Engine evaluates at every simulation step.
+
+Every Knowledge Entry captures something that has been observed, studied, or inferred about a specific ecological relationship in a specific biome. It describes a condition and its consequence: when this happens, this follows. But unlike a simple rule, each entry also carries a Confidence Score between 0 and 1 that tells the Simulation Engine how much weight to give that observation. An entry based on decades of field monitoring carries a confidence of 1.0 and is treated as ground truth. An entry based on a working hypothesis carries a confidence of 0.1 and is stored for educational visibility but excluded from active calculations until an administrator promotes it.
+
+### The Key–Value Entry Structure
+
+Each Knowledge Entry is built from a set of key–value pairs entered through the console form. The key is a short label that identifies what kind of information is being recorded. The value is the specific observation or measurement associated with that label.
+
+The console presents these pairs as a simple two-column input table. The administrator adds as many rows as needed for a given entry, each one capturing a distinct dimension of the observation. The Data Dictionary button in the console provides a reference list of recognised keys and their expected value formats, which ensures consistency across entries created by different administrators.
+
+```
+// A completed knowledge entry as it appears in the console:
+Type:              Feeding Relationship
+Biome:             Tundra
+Confidence:        0.8
+
+Context Summary:
+  Winter predation pressure rises for arctic fox in deep snow years,
+  reducing lemming populations in late season.
+
+Content Fields (key – value):
+  species    =  arctic_fox
+  prey       =  lemming
+  season     =  winter
+  rate       =  0.35
+```
+
+When this entry is saved, the console parses each content field into a structured JSON object. The key–value pairs become a nested data object within the entry record, and the top-level:
+
+```
+{
+  "entry_id": "K_TUN_001",
+  "type": "feeding_relationship",
+  "biome": "tundra",
+  "context_summary": "Winter predation pressure rises for arctic fox in deep snow years, reducing lemming populations in late season.",
+  "data": {
+    "species": "arctic_fox",
+    "prey": "lemming",
+    "season": "winter",
+    "rate": 0.35,
+  },
+  "citation_ids": ["gauthier-2024", "angerbjorn-1999"]
+}
+```
+Spaces in key names are automatically replaced with underscores on save, ensuring the output is always valid for the Simulation Engine to parse. The administrator never needs to think about this formatting step; it happens silently in the background when the form is submitted.
+
+# Confidence Intervals: Grading the Evidence
+
+The confidence field accepts any decimal value between 0 and 1. In practice, entries tend to cluster around recognisable evidence thresholds that correspond to the quality and provenance of the underlying research. The table below defines how the Simulation Engine interprets confidence values across that range.
+
+<img width="623" height="196" alt="image" src="https://github.com/user-attachments/assets/252ea7ff-cce7-4cad-839a-c72a63b8a40d" />
+
 
 
